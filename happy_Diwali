@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Diwali Wish Generator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url('https://images.unsplash.com/photo-1600242487033-2c4e2e3c2f4c?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #ffd700;
+      text-shadow: 2px 2px 8px #000;
+    }
+
+    input {
+      padding: 12px 15px;
+      width: 300px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: linear-gradient(45deg, #ff6600, #ffcc00);
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    #wish {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      max-width: 600px;
+      line-height: 1.6;
+      text-shadow: 1px 1px 6px #000;
+    }
+
+    /* Fireworks animation */
+    .firework {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffcc00;
+      box-shadow: 0 0 20px #ffcc00, 0 0 40px #ff6600, 0 0 60px #ffcc00;
+      animation: explode 1s linear infinite;
+    }
+
+    @keyframes explode {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-150px) scale(1.5); opacity: 0.7; }
+      100% { transform: translateY(0) scale(1); opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+  <h1>🎆 HAPPY DIWALI 🎇</h1>
+  <input type="text" id="nameInput" placeholder="Enter your name..." />
+  <br>
+  <button onclick="generateWish()">Get Your Wish</button>
+  <p id="wish"></p>
+
+  <script>
+    // Array of colorful Diwali wishes
+    const wishes = [
+      "Wishing you a Diwali filled with lights, joy, and endless happiness!",
+      "May the festival of lights brighten your life with peace and prosperity.",
+      "Sending you warm wishes for a sparkling and joyful Diwali.",
+      "May Goddess Lakshmi bless you with wealth, health, and happiness.",
+      "Hope this Diwali brings new hopes, bright days, and sweet memories."
+    ];
+
+    function generateWish() {
+      const name = document.getElementById("nameInput").value.trim();
+      const wishElement = document.getElementById("wish");
+
+      if (!name) {
+        wishElement.innerText = "✨ Please enter your name to get a Diwali wish!";
+        return;
+      }
+
+      const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+      wishElement.innerText = `Dear ${name}, ${randomWish}`;
+      createFireworks();
+    }
+
+    // Simple fireworks animation
+    function createFireworks() {
+      for (let i = 0; i < 10; i++) {
+        const firework = document.createElement('div');
+        firework.className = 'firework';
+        firework.style.left = Math.random() * window.innerWidth + 'px';
+        firework.style.top = Math.random() * window.innerHeight + 'px';
+        document.body.appendChild(firework);
+        setTimeout(() => firework.remove(), 1000);
+      }
+    }
+  </script>
+</body>
+</html>
